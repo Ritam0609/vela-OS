@@ -1,0 +1,37 @@
+name: Generate Vela OS ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-iso:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Maximize build space
+        uses: hastd/free-disk-space@v1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          tool-cache: true
+
+      - name: Install BlueBuild CLI
+        run: |
+          bash <(curl -s https://raw.githubusercontent.com/blue-build/cli/main/install.sh)
+
+      - name: Generate Vela OS ISO
+        run: |
+          sudo bluebuild generate-iso --iso-name vela-os.iso image ghcr.io/ritam0609/vela-os:latest
+
+      - name: Upload ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vela-os-iso
+          path: '*.iso'
+          retention-days: 3
