@@ -6,21 +6,23 @@ base-image: ghcr.io/blue-build/base-images/fedora-kinoite
 image-version: latest
 
 modules:
-  # Copies your configs & hardening files from files/system/ into the OS
   - type: files
     files:
       - source: system
         destination: /
 
-  # Clean modern typography & core tools
   - type: dnf
     install:
       packages:
         - rsms-inter-fonts
+        - papirus-icon-theme
         - fastfetch
         - micro
 
-  # Sandboxed default apps (includes Flatseal for iOS-style app permission control)
+  - type: script
+    scripts:
+      - vela-branding.sh
+
   - type: default-flatpaks
     configurations:
       - scope: system
@@ -31,5 +33,4 @@ modules:
           - org.kde.gwenview
           - org.kde.haruna
 
-  # Cryptographic image signing for verified updates
   - type: signing
