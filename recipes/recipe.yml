@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: vela-os
-description: A stable, highly secure, fluid desktop OS inspired by modern glass design.
+description: A stable, highly secure, bloatware-free fluid desktop OS.
 
 base-image: ghcr.io/blue-build/base-images/fedora-kinoite
 image-version: latest
@@ -27,10 +27,15 @@ modules:
     configurations:
       - scope: system
         install:
+          # Web & Privacy
           - org.mozilla.firefox
           - com.github.tchx84.Flatseal
+          # Media & Documents
           - org.kde.okular
           - org.kde.gwenview
           - org.kde.haruna
+          # Everyday Utilities
+          - org.kde.kcalc
+          - org.kde.kate
 
   - type: signing
