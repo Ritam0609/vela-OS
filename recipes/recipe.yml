@@ -30,10 +30,11 @@ modules:
           # Web & Privacy
           - org.mozilla.firefox
           - com.github.tchx84.Flatseal
-          # Media & Documents
+          # Media, Camera & Documents
           - org.kde.okular
           - org.kde.gwenview
           - org.kde.haruna
+          - org.gnome.Snapshot
           # Everyday Utilities
           - org.kde.kcalc
           - org.kde.kate
