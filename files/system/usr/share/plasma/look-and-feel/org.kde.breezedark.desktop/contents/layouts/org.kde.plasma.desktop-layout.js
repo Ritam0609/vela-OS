@@ -1,18 +1,19 @@
-// Vela OS default layout: thin top bar + floating centered dock
+// Vela OS 0.3: clean minimal top bar + rounded floating macOS-style dock
 
 var topBar = new Panel
 topBar.location = "top"
-topBar.height = Math.round(gridUnit * 1.6)
-topBar.floating = false
+topBar.height = Math.round(gridUnit * 1.5)
+topBar.floating = true
 topBar.addWidget("org.kde.plasma.kickoff")
 topBar.addWidget("org.kde.plasma.appmenu")
 topBar.addWidget("org.kde.plasma.panelspacer")
-topBar.addWidget("org.kde.plasma.systemtray")
 topBar.addWidget("org.kde.plasma.digitalclock")
+topBar.addWidget("org.kde.plasma.panelspacer")
+topBar.addWidget("org.kde.plasma.systemtray")
 
 var dock = new Panel
 dock.location = "bottom"
-dock.height = Math.round(gridUnit * 3.2)
+dock.height = Math.round(gridUnit * 3.0)
 dock.floating = true
 dock.lengthMode = "fit"
 dock.alignment = "center"
