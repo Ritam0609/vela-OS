@@ -25,7 +25,7 @@ jobs:
           sudo bluebuild generate-iso --iso-name vela-os.iso image ghcr.io/ritam0609/vela-os:latest
 
       - name: Upload ISO Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vela-os-iso
           path: '*.iso'
