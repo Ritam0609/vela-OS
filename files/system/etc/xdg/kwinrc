@@ -1,0 +1,12 @@
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+magiclampEnabled=true
+
+[Effect-blur]
+BlurStrength=12
+NoiseStrength=3
+
+[org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=
