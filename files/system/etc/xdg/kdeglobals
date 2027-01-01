@@ -10,4 +10,4 @@ Theme=Papirus-Dark
 
 [KDE]
 LookAndFeelPackage=org.kde.breezedark.desktop
-AnimationDurationFactor=0.7
+AnimationDurationFactor=0.5
