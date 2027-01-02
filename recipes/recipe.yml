@@ -19,6 +19,8 @@ modules:
         - fastfetch
         - micro
         - ImageMagick
+        - ffmpeg-free
+        - plymouth-plugin-script
 
   - type: script
     scripts:
@@ -37,7 +39,6 @@ modules:
           - org.kde.kcalc
           - org.kde.kate
 
-  # Bakes your Vela OS boot logo into the power-on initramfs
   - type: initramfs
 
   - type: signing
