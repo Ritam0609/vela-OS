@@ -3,17 +3,13 @@ LatencyPolicy=Low
 WindowsBlockCompositing=false
 
 [Plugins]
-blurEnabled=true
-contrastEnabled=true
+blurEnabled=false
+contrastEnabled=false
 magiclampEnabled=true
 scaleEnabled=true
 
-[Effect-blur]
-BlurStrength=6
-NoiseStrength=0
-
 [org.kde.kdecoration2]
-library=org.kde.kwin.aurorae
-theme=__aurorae__svg__VelaGlass
+library=org.kde.breeze
+theme=Breeze
 ButtonsOnLeft=XAI
 ButtonsOnRight=
