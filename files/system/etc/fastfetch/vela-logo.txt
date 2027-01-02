@@ -11,4 +11,5 @@
                   \###/
                    \#/
              V E L A   O S
-                v 0.3.2
+                v 0.5.0
+           Early Development
