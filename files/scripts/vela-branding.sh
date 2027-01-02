@@ -85,3 +85,24 @@ EOF
 
   plymouth-set-default-theme vela-boot
 fi
+
+# 3. Register a dedicated "Vela OS" Splash Screen card in System Settings
+SPLASH_DIR="/usr/share/plasma/look-and-feel/org.vela.desktop"
+mkdir -p "$SPLASH_DIR/contents/splash" "$SPLASH_DIR/contents/previews"
+
+cat > "$SPLASH_DIR/metadata.json" << 'EOF'
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.vela.desktop",
+    "Name": "Vela OS",
+    "Description": "Vela OS liquid-glass splash screen"
+  }
+}
+EOF
+
+cp /usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/contents/splash/Splash.qml "$SPLASH_DIR/contents/splash/Splash.qml"
+
+if [ -f /usr/share/pixmaps/vela-logo.jpg ]; then
+  magick /usr/share/pixmaps/vela-logo.jpg -resize 400x250 "$SPLASH_DIR/contents/previews/splash.png"
+fi
